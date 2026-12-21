@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8080"
+      READY_FILE: "/tmp/compose-ops-ready"
+    ports:
+      - "127.0.0.1:8080:8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8080/readyz', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
