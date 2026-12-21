@@ -6,11 +6,11 @@ An **AI-assisted learning demo**, not a production deployment or a claim of prio
 
 **Failure and recovery (GitHub Actions, December 21, 2026).** Readiness returns 503 while liveness remains 200, and the same container recovers without a restart.
 
-![Actual Docker Compose recovery drill](docker-ci-recovery.jpg)
+![Actual Docker Compose recovery drill](https://github.com/imranktk844-sys/docker-compose-operations-lab-release/raw/1880889da8430eb7bb62870f12bc34c04e222d79/docker-ci-recovery.jpg)
 
 **Automated tests (5/5 passed).**
 
-![Actual Python CI test results](docker-ci-tests.jpg)
+![Actual Python CI test results](https://github.com/imranktk844-sys/docker-compose-operations-lab-release/raw/1880889da8430eb7bb62870f12bc34c04e222d79/docker-ci-tests.jpg)
 
 [View the original CI job and logs](https://github.com/imranktk844-sys/docker-compose-operations-lab-release/actions/runs/50807922642/job/156798314994).
 
