@@ -1,0 +1,21 @@
+name: DevOps lab CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v smoke test_compose_drill
+      - run: docker compose config --quiet
+      - run: docker compose up --build --wait --wait-timeout 60
+      - run: python compose_drill.py
+      - if: failure()
+        run: docker compose logs --no-color
+      - if: always()
+        run: docker compose down --remove-orphans
