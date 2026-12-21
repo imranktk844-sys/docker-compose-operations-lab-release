@@ -2,6 +2,18 @@
 
 An **AI-assisted learning demo**, not a production deployment or a claim of prior work. Use it to practice diagnosing why an app can be alive but still unable to serve traffic. No account, credentials, or cloud resources required.
 
+## Actual execution screenshots
+
+**Failure and recovery (GitHub Actions, December 21, 2026).** Readiness returns 503 while liveness remains 200, and the same container recovers without a restart.
+
+![Actual Docker Compose recovery drill](docker-ci-recovery.jpg)
+
+**Automated tests (5/5 passed).**
+
+![Actual Python CI test results](docker-ci-tests.jpg)
+
+[View the original CI job and logs](https://github.com/imranktk844-sys/docker-compose-operations-lab-release/actions/runs/50807922642/job/156798314994).
+
 ## Quick start
 
 Install Docker with the Compose plugin (Docker Desktop on Windows), then open a terminal in this folder.
@@ -44,7 +56,7 @@ After starting the container, run `python compose_drill.py`. It checks the actua
 
 Run `python smoke.py` (or `py -3 smoke.py` on Windows) with Python 3.12 and no pip packages. The test launches the real service, checks startup and distinct error codes, removes the marker, verifies liveness still works, and checks recovery. Run `python -m unittest -v smoke test_compose_drill` for all five local test cases. The CI workflow is configured to validate the Compose configuration, build the container and perform the same-container failure/recovery drill, including the non-root UID check. The image tag and action major versions can move; this is a consistent setup, not a byte-for-byte reproducible build.
 
-Verification: five local Python tests passed. The original private repository’s CI separately passed Python tests, Compose configuration, container build, the real container health and recovery drill, and cleanup. Docker is not installed in the local development environment; the container execution was verified in CI. This release candidate still requires an independent CI run after upload. See [PROJECT_REPORT.md](PROJECT_REPORT.md).
+Verification: five local Python tests passed. The original private repository’s CI separately passed Python tests, Compose configuration, container build, the real container health and recovery drill, and cleanup. Docker is not installed in the local development environment; the container execution was verified in CI. The public release CI also passed all five Python tests, Compose validation, container build, actual unhealthy-to-healthy recovery and cleanup. [View the verified release run](https://github.com/imranktk844-sys/docker-compose-operations-lab-release/actions/runs/50807922642). See [PROJECT_REPORT.md](PROJECT_REPORT.md).
 
 ## Make it yours
 
